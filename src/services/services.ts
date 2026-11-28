@@ -23,7 +23,7 @@ export function subscribeToProducts(
     (snapshot) => {
       const products = snapshot.docs.map((itemDoc) => ({
         ...(itemDoc.data() as Product),
-        id: itemDoc.id, // Firestore використовує doc.id
+        id: itemDoc.id,
       }));
       onUpdate(products);
     },
