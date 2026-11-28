@@ -4,7 +4,7 @@ import { Footer } from "./components/Footer";
 import { HeaderForm } from "./components/HeaderForm";
 import { List } from "./components/List";
 import type { Product } from "./types/Product";
-import { getProducts } from "./services/services";
+import { subscribeToProducts } from "./services/services";
 import { updateProduct } from "./services/services";
 import { deleteProduct } from "./services/services";
 import { addProduct } from "./services/services";
@@ -88,15 +88,20 @@ function App() {
   };
 
   useEffect(() => {
-    setTimeout(() => {
-      getProducts()
-        .then((data) => {
-          setProducts(data);
-        })
-        .finally(() => {
-          setIsLoading(false);
-        });
-    }, 300);
+    const unsubscribe = subscribeToProducts(
+      (data) => {
+        setProducts(data);
+        setIsLoading(false);
+      },
+      (error) => {
+        console.error("Помилка синхронізації списку:", error);
+        setIsLoading(false);
+      },
+    );
+
+    return () => {
+      unsubscribe();
+    };
   }, []);
 
   return (
