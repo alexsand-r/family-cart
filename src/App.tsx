@@ -29,32 +29,23 @@ function App() {
   });
 
   const addItem = (item: Product) => {
-    addProduct(item)
-      .then((newProductFromServer) => {
-        setProducts((prev) => [...prev, newProductFromServer]);
-      })
-      .catch((error: Error) => {
-        setErrorAdd(error.message);
-        setTimeout(() => {
-          setErrorAdd(null);
-        }, 2000);
-      });
+    setErrorAdd(null);
+    addProduct(item).catch((error: Error) => {
+      setErrorAdd(error.message);
+      setTimeout(() => {
+        setErrorAdd(null);
+      }, 2000);
+    });
   };
 
   const deleteItem = (id: string) => {
     setErrorDelete(null);
-    deleteProduct(id)
-      .then(() => {
-        setProducts((prewproduct) =>
-          prewproduct.filter((product) => product.id !== id),
-        );
-      })
-      .catch((error: Error) => {
-        setErrorDelete(error.message);
-        setTimeout(() => {
-          setErrorDelete(null);
-        }, 2000);
-      });
+    deleteProduct(id).catch((error: Error) => {
+      setErrorDelete(error.message);
+      setTimeout(() => {
+        setErrorDelete(null);
+      }, 2000);
+    });
   };
 
   const clearCompleted = () => {
@@ -63,13 +54,9 @@ function App() {
       deleteProduct(product.id),
     );
 
-    Promise.all(deletePromises)
-      .then(() => {
-        setProducts((prev) => prev.filter((p) => !p.completed));
-      })
-      .catch((error) => {
-        console.error("Не вдалося видалити всі елементи", error);
-      });
+    Promise.all(deletePromises).catch((error) => {
+      console.error("Не вдалося видалити всі елементи", error);
+    });
   };
 
   const toggleProduct = (id: string, currentCompleted: boolean) => {
